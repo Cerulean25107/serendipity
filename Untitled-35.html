@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新竹女中第78屆紙飛機的旅程</title>
+    <style>
+        /* --- 溫馨柔和背景 --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            /* 融入海報的粉嫩漸層與溫暖星空手感 */
+            background: linear-gradient(135deg, #fbf7f0 0%, #e6f2ee 50%, #f3e5f5 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Noto Serif TC', 'PingFang TC', serif;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* 主容器 */
+        .scenery-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 650px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* 🔮 畢業海報主題：音樂幻彩水晶球 */
+        .music-sphere-container {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            z-index: 100;
+            cursor: pointer;
+        }
+        .music-sphere {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #b5838d, #e29578, #a8dadc);
+            border-radius: 50%;
+            box-shadow: 0 6px 20px rgba(181, 131, 141, 0.4), inset -5px -5px 15px rgba(0,0,0,0.1), inset 5px 5px 15px rgba(255,255,255,0.5);
+            position: relative;
+            animation: floatAndSpin 8s linear infinite;
+            animation-play-state: paused;
+        }
+        .music-sphere::after {
+            content: '✨';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.1rem;
+        }
+        .music-hint {
+            font-size: 0.65rem;
+            color: #8c7361;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        @keyframes floatAndSpin {
+            0% { transform: rotate(0deg) translateY(0px); }
+            50% { transform: rotate(180deg) translateY(-4px); }
+            100% { transform: rotate(360deg) translateY(0px); }
+        }
+
+        /* --- 上方對話框：步驟提示 --- */
+        .text-container {
+            width: 100%;
+            min-height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+        .text-bubble {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(5px);
+            padding: 18px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(138, 109, 81, 0.06);
+            border: 1px solid rgba(201, 176, 151, 0.25);
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.6s ease;
+            display: none;
+        }
+        .text-bubble.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .text-bubble p {
+            color: #5a4b41;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            letter-spacing: 1px;
+        }
+
+        /* ✉️ 網頁大門：純粹、浪漫的「空白信封」裝飾大門 */
+        .login-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 360px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(138, 109, 81, 0.1);
+            border: 1px solid rgba(201, 176, 151, 0.3);
+            text-align: center;
+            z-index: 50;
+            transition: all 1s ease-in-out;
+        }
+        .login-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -70%) scale(0.9);
+        }
+        .front-envelope {
+            width: 110px;
+            height: 75px;
+            background: #ffffff;
+            margin: 0 auto 30px auto;
+            border-radius: 6px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(138, 109, 81, 0.1);
+            /* 封口摺疊線條視覺 */
+            clip-path: polygon(0% 0%, 50% 45%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .front-envelope::before {
+            content: '❤️';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.4rem;
+            animation: heartbeat 1.5s infinite;
+        }
+        .welcome-text {
+            font-size: 1.15rem;
+            color: #6b513e;
+            letter-spacing: 3px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        /* --- 信紙與飛機外觀 --- */
+        .paper-wrapper {
+            position: relative;
+            width: 320px;
+            height: 440px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 1s ease-in-out;
+        }
+        .paper-wrapper.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .letter-paper {
+            width: 300px;
+            height: 400px;
+            background: #ffffff;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.05);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: absolute;
+            padding: 30px 22px;
+            overflow: hidden;
+        }
+        .letter-paper::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 1px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.04);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* 🎯 內文區塊：支援完整的長篇文字自由滑動，閱讀極度舒適 */
+        .paper-scroll-content {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 4px;
+            color: #5a4b41;
+            font-size: 1.05rem;
+            line-height: 2.3;
+            letter-spacing: 1.5px;
+            text-align: left;
+            transition: opacity 0.6s ease-in-out;
+            opacity: 1;
+        }
+        .paper-scroll-content::-webkit-scrollbar {
+            width: 3px;
+        }
+        .paper-scroll-content::-webkit-scrollbar-thumb {
+            background: rgba(138, 109, 81, 0.15);
+            border-radius: 10px;
+        }
+        .letter-paper.folding-active .paper-scroll-content {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- 控制按鈕 --- */
+        .btn-container {
+            margin-top: 25px;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+        .btn-container.show {
+            opacity: 1;
+        }
+        .next-btn {
+            background: #8a6d51;
+            border: none;
+            padding: 12px 28px;
+            color: white;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(138, 109, 81, 0.2);
+            transition: all 0.3s;
+        }
+        .next-btn:hover {
+            background: #73593f;
+            transform: translateY(-2px);
+        }
+
+        /* =======================================================
+            摺紙飛機 CSS 軌跡
+           ======================================================= */
+        .letter-paper.step-1 { clip-path: polygon(50% 0, 50% 0, 100% 37.5%, 100% 100%, 0 100%, 0 37.5%); }
+        .letter-paper.step-2 { clip-path: polygon(0 37.5%, 100% 37.5%, 100% 100%, 0 100%); transform: rotateX(15deg); }
+        .letter-paper.step-3 { clip-path: polygon(50% 37.5%, 50% 37.5%, 100% 60%, 100% 100%, 0 100%, 0 60%); }
+        .letter-paper.step-4 { clip-path: polygon(50% 48%, 50% 48%, 100% 60%, 100% 100%, 0 100%, 0 60%); }
+        .letter-paper.step-5 {
+            width: 260px; height: 220px; background: #fcfcfc;
+            box-shadow: -8px 12px 25px rgba(0,0,0,0.06);
+            clip-path: polygon(50% 0%, 100% 70%, 85% 100%, 50% 85%, 15% 100%, 0% 70%);
+            transform: rotateY(-60deg) rotateX(40deg) rotateZ(15deg);
+        }
+        .letter-paper.step-6 {
+            width: 180px; height: 120px;
+            clip-path: polygon(50% 0%, 100% 80%, 50% 65%, 0% 80%);
+            transform: translate3d(550px, -600px, 550px) rotateX(55deg) rotateY(-75deg) scale(0.02);
+            opacity: 0;
+        }
+
+        /* --- 最終結局畫面 --- */
+        .final-screen {
+            position: absolute;
+            top: 42%; left: 50%;
+            transform: translate(-50%, -42%);
+            text-align: center;
+            opacity: 0; visibility: hidden;
+            transition: all 2.5s ease-in-out;
+            width: 90%; max-width: 500px;
+        }
+        .final-screen.show { opacity: 1; visibility: visible; }
+        .envelope-back {
+            width: 100px; height: 70px; background: #fff; margin: 0 auto 30px auto; border-radius: 4px;
+            position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            clip-path: polygon(0% 0%, 50% 50%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .envelope-back::before {
+            content: '❤️'; position: absolute; top: 15px; left: 50%;
+            transform: translateX(-50%); font-size: 1.2rem; animation: heartbeat 1.5s infinite;
+        }
+        .final-text { font-size: 2.2rem; color: #6b513e; letter-spacing: 6px; line-height: 2; font-weight: 600; margin-bottom: 20px; }
+        .final-paragraphs { color: #8c7361; font-size: 1.1rem; line-height: 2.2; letter-spacing: 2px; }
+        .final-paragraphs p { margin-bottom: 10px; opacity: 0; transform: translateY(10px); }
+        .grad-happy-text { font-weight: bold; color: #a37a5c; margin-top: 15px; font-size: 1.15rem; letter-spacing: 3px; }
+        .final-screen.show .final-paragraphs p { opacity: 1; transform: translateY(0); transition: all 1.5s ease-out; }
+        .final-screen.show .final-paragraphs p:nth-child(1) { transition-delay: 0.5s; }
+        .final-screen.show .final-paragraphs p:nth-child(2) { transition-delay: 1.5s; }
+        .final-screen.show .final-paragraphs p:nth-child(3) { transition-delay: 2.5s; }
+
+        .final-screen::after {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(254,242,218,0.9) 0%, rgba(255,255,255,0) 70%);
+            transform: translate(-50%, -50%); z-index: -1; animation: pulse 4s infinite ease-in-out;
+        }
+        @keyframes heartbeat { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.2); } }
+        @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; } 50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.8; } }
+    </style>
+</head>
+<body>
+
+    <audio id="localBgm" src="bgm.mp3" loop></audio>
+
+    <div class="music-sphere-container" onclick="toggleLocalMusic()">
+        <div class="music-sphere" id="musicSphere"></div>
+        <span class="music-hint" id="sphereHint">✨ 音樂靜止</span>
+    </div>
+
+    <div class="login-screen" id="loginScreen">
+        <div class="front-envelope"></div>
+        <h2 class="welcome-text">致 三年來並肩同行的你</h2>
+        <button class="next-btn" onclick="openPublicLetter()">拆開信件</button>
+    </div>
+
+    <div class="scenery-container">
+        
+        <div class="text-container">
+            <div class="text-bubble" id="msg-0">
+                <p>「這是一封需要拍打雙翼的信，想帶你去個地方。」<br><small style="color: #a38971;">(提示：信紙內部可以上下滑動閱讀完整內容喔！)</small></p>
+            </div>
+            <div class="text-bubble" id="msg-1"><p>摺上雙角，就像我們開始學會收斂尖銳，溫柔相待。</p></div>
+            <div class="text-bubble" id="msg-2"><p>將思念往下對摺，好把那些沉甸甸的過往，收藏在內心。</p></div>
+            <div class="text-bubble" id="msg-3"><p>再次收緊雙翼。有些話不用明說，只要朝著同一個方向就好。</p></div>
+            <div class="text-bubble" id="msg-4"><p>扣上最後的小三角。別擔心，所有的美好都在路上了。</p></div>
+            <div class="text-bubble" id="msg-5"><p>順著摺痕對摺，逆著風，我們就要起飛囉！</p></div>
+        </div>
+
+        <div class="paper-wrapper" id="paperWrapper">
+            <div class="letter-paper" id="paper">
+                <div class="paper-scroll-content" id="letterTextBody">
+                    親愛的朋友：<br><br>
+                    打開這封信，代表我們的畢業回憶正要開始。<br><br>
+                    高中的這三年，我們並肩走過無數個挑燈夜戰的夜晚。我們開始學會收斂尖銳，溫柔相待，把那些青澀而珍規的點點滴滴，收藏在內心。<br><br>
+                    有些話不用明說，只要朝著同一個方向鋪展。別擔心，所有的美好與驚喜都在路上了。<br><br>
+                    細細讀完這封信後，逆著風，我們就要朝著未來起飛囉！
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container" id="btnContainer">
+            <button class="next-btn" id="actionBtn" onclick="processFolding()">細細讀完，開始摺疊</button>
+        </div>
+
+        <div class="final-screen" id="finalScreen">
+            <div class="envelope-back"></div>
+            <h1 class="final-text">所有美好，紛至沓來</h1>
+            <div class="final-paragraphs">
+                <p>聚是一團火，散是滿天星。</p>
+                <p>願諸多美好如期而至，願生命之樹葳蕤常青。✨</p>
+                <p class="grad-happy-text">新竹女中第78屆畢業生畢業快樂!!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let step = 0;
+        const totalSteps = 6;
+        const paper = document.getElementById('paper');
+        const btn = document.getElementById('actionBtn');
+        const audio = document.getElementById('localBgm');
+        const sphere = document.getElementById('musicSphere');
+        const sphereHint = document.getElementById('sphereHint');
+        let isMusicPlaying = false;
+
+        // MP3 音樂開關
+        function toggleLocalMusic() {
+            if (!audio) return;
+            if (isMusicPlaying) {
+                audio.pause();
+                sphere.style.animationPlayState = 'paused';
+                sphereHint.innerText = '⏸️ 音樂暫停';
+                isMusicPlaying = false;
+            } else {
+                audio.play();
+                sphere.style.animationPlayState = 'running';
+                sphereHint.innerText = '🎵 旋律流淌';
+                isMusicPlaying = true;
+            }
+        }
+
+        // 拆開空白信封
+        function openPublicLetter() {
+            document.getElementById('loginScreen').classList.add('hide');
+            
+            setTimeout(() => {
+                document.getElementById('msg-0').classList.add('active');
+                document.getElementById('paperWrapper').classList.add('show');
+                document.getElementById('btnContainer').classList.add('show');
+                
+                // 自動播放音樂並讓水晶球優雅轉動
+                if (audio) {
+                    audio.play().then(() => {
+                        sphere.style.animationPlayState = 'running';
+                        sphereHint.innerText = '🎵 旋律流淌';
+                        isMusicPlaying = true;
+                    }).catch(e => console.log("點擊觸發音訊加載成功"));
+                }
+            }, 600);
+        }
+
+        function processFolding() {
+            if (step >= totalSteps) return;
+
+            if (step === 0) {
+                paper.classList.add('folding-active'); // 信紙文字淡出，不阻礙摺疊
+            }
+
+            document.getElementById(`msg-${step}`).classList.remove('active');
+            step++;
+            paper.classList.add(`step-${step}`);
+
+            if (step === totalSteps) {
+                document.getElementById('btnContainer').style.display = 'none'; 
+                setTimeout(() => {
+                    paper.style.display = 'none';
+                    document.getElementById('finalScreen').classList.add('show');
+                }, 1200);
+                return;
+            }
+
+            document.getElementById(`msg-${step}`).classList.add('active');
+
+            if (step === totalSteps - 1) {
+                btn.innerText = "朝未來起飛";
+            } else {
+                btn.innerText = "下一步步驟";
+            }
+        }
+    </script>
+</body>
+</html>
